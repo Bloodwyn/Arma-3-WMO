@@ -9,6 +9,8 @@ _obj = param [0, objNull, [objNull]];
 
 if(isNull _obj)exitWith{false};
 
+if (_obj isKindOf "ParachuteBase" || _obj isKindOf "RopeSegment")exitWith{false};
+
 if (_obj in WMO_noRoadway)exitWith{false};
 
 if ((typeof _obj) in WMO_noRoadway)exitWith{false};

@@ -33,8 +33,13 @@ if (isNil "WMO_noRoadway")then{WMO_noRoadway=[]}; //for objects that are not typ
 if (isNil "BW_WMO_enter")then{BW_WMO_enter=[]};
 if (isNil "BW_WMO_exit")then{BW_WMO_exit=[]};
 
-BW_WMO_help = "BW_roadway_obj" createVehicleLocal [0,0,0];
-BW_WMO_help setMass 0;
+BW_WMO_big = "BW_roadway_obj" createVehicleLocal [0,0,0];
+BW_WMO_big setMass 0;
+BW_WMO_small = "BW_roadway_obj_small" createVehicleLocal [0,0,0]; //8m lifts units next to the player on stairs
+BW_WMO_small setMass 0;
+BW_WMO_help = BW_WMO_small;
+BW_WMO_enter pushBack {BW_WMO_small setPosASL [0,0,0]; BW_WMO_help = BW_WMO_big;}; //fast vehicles outrun the small one
+BW_WMO_exit pushBack {BW_WMO_big setPosASL [0,0,0]; BW_WMO_help = BW_WMO_small;};
 BW_anker = objNull;
 
 BW_WMO_collision = true;

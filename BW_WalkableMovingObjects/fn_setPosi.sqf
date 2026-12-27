@@ -5,12 +5,13 @@
     Main handler for WMO
 */
 
-if !(WMO_Enabled) exitWith BW_WMO_fnc_exit;
+if !(WMO_Enabled) exitWith {call BW_WMO_fnc_exit; BW_WMO_help setpos [0,0,0];};
 
-if !(vehicle player isEqualTo player) exitWith BW_WMO_fnc_exit; //looks ugly but works. Even Poseidon thinks thats wrong
+if !(vehicle player isEqualTo player) exitWith {call BW_WMO_fnc_exit; BW_WMO_help setpos [0,0,0];};
 
 _posWorld = getPosWorld player;
-_line = (lineIntersectsSurfaces [_posWorld vectoradd [0,0,.6],_posWorld vectoradd [0,0,-5],player,BW_WMO_help,true,-1,"GEOM","VIEW"])select {!isNull (_x select 3)};
+_upH = if (isNull BW_anker && stance player isEqualTo "PRONE")then{.15}else{.6}; //lower when prone; fixes tp to top of vic bug
+_line = (lineIntersectsSurfaces [_posWorld vectoradd [0,0,_upH],_posWorld vectoradd [0,0,-5],player,BW_WMO_help,true,-1,"GEOM","VIEW"])select {!isNull (_x select 3)};
 
 if (_line isEqualTo []) exitWith {BW_anker spawn BW_WMO_fnc_leave; BW_WMO_help setpos [0,0,0];};
 
