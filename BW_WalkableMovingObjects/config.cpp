@@ -49,6 +49,11 @@ class CfgVehicles
 		mapSize=0.69999999;
 		accuracy=0.2;
 	};
+	class BW_roadway_obj_small: BW_roadway_obj
+	{
+		scope=1;
+		model="\BW_WalkableMovingObjects\rw_small.p3d";
+	};
 	class BW_roadway_obj_debug: Items_base_F
 	{
 		scope=2;
